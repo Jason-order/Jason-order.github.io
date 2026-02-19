@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roblox Scripting Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>html{scroll-behavior:smooth}</style>
+
+<script>
+function copyCode(btn){
+  const code = btn.parentElement.querySelector("code").innerText;
+  navigator.clipboard.writeText(code);
+  btn.innerText="Kopiert!";
+  setTimeout(()=>btn.innerText="Kopieren",1200);
+}
+
+function postComment(){
+  const input=document.getElementById('commentInput');
+  if(!input.value.trim())return;
+  const comments=JSON.parse(localStorage.getItem('comments')||'[]');
+  comments.push(input.value);
+  localStorage.setItem('comments',JSON.stringify(comments));
+  input.value='';
+  loadComments();
+}
+
+function loadComments(){
+  const list=document.getElementById('commentList');
+  list.innerHTML='';
+  const comments=JSON.parse(localStorage.getItem('comments')||'[]');
+  comments.forEach(c=>{
+    const div=document.createElement('div');
+    div.className='bg-gray-800 p-4 rounded-xl';
+    div.innerText=c;
+    list.appendChild(div);
+  });
+}
+window.onload=loadComments;
+</script>
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans">
+
+<header class="sticky top-0 bg-gray-900/80 backdrop-blur border-b border-gray-800">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold text-green-400">🧠 Roblox Script Hub</h1>
+    <nav class="space-x-6 text-gray-300">
+      <a href="#tutorials" class="hover:text-green-400">Tutorials</a>
+      <a href="#scripts" class="hover:text-green-400">Scripts</a>
+      <a href="#comments" class="hover:text-green-400">Kommentare</a>
+    </nav>
+  </div>
+</header>
+
+<section class="text-center py-28 bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+  <h2 class="text-5xl font-extrabold text-green-400 mb-6">Roblox Lua lernen</h2>
+  <p class="text-gray-400">Von Anfänger bis eigenes Game System</p>
+</section>
+
+<section id="tutorials" class="max-w-6xl mx-auto py-24 px-6 space-y-16">
+
+<div>
+<h3 class="text-3xl font-bold mb-4">Variablen erklärt</h3>
+<p class="text-gray-400 mb-4">Variablen speichern Informationen wie Zahlen oder Namen.</p>
+<div class="bg-black p-5 rounded-xl relative">
+<button onclick="copyCode(this)" class="absolute right-3 top-3 bg-green-500 text-black px-3 py-1 rounded">Kopieren</button>
+<code class="text-green-300">local coins = 10
+coins = coins + 5
+print(coins)</code>
+</div>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold mb-4">If Abfragen</h3>
+<p class="text-gray-400 mb-4">Damit prüfst du Bedingungen (z.B. genug Coins).</p>
+<div class="bg-black p-5 rounded-xl relative">
+<button onclick="copyCode(this)" class="absolute right-3 top-3 bg-green-500 text-black px-3 py-1 rounded">Kopieren</button>
+<code class="text-green-300">if coins >= 10 then
+print("Du kannst kaufen")
+end</code>
+</div>
+</div>
+
+<div>
+<h3 class="text-3xl font-bold mb-4">RemoteEvents (sehr wichtig)</h3>
+<p class="text-gray-400 mb-4">Kommunikation zwischen Client und Server.</p>
+<div class="bg-black p-5 rounded-xl relative">
+<button onclick="copyCode(this)" class="absolute right-3 top-3 bg-green-500 text-black px-3 py-1 rounded">Kopieren</button>
+<code class="text-green-300">RemoteEvent.OnServerEvent:Connect(function(player)
+print(player.Name)
+end)</code>
+</div>
+</div>
+
+</section>
+
+<section id="scripts" class="bg-gray-900 py-24">
+<div class="max-w-5xl mx-auto px-6 space-y-12">
+<h3 class="text-4xl font-bold text-center">Fertige Systeme</h3>
+
+<div class="bg-black p-6 rounded-2xl relative">
+<button onclick="copyCode(this)" class="absolute right-4 top-4 bg-green-500 text-black px-3 py-1 rounded">Kopieren</button>
+<code class="text-green-300">game.Players.PlayerAdded:Connect(function(player)
+local stats=Instance.new("Folder",player)
+stats.Name="leaderstats"
+local coins=Instance.new("IntValue",stats)
+coins.Name="Coins"
+coins.Value=0
+end)</code>
+</div>
+
+</div>
+</section>
+
+<section id="comments" class="py-24 max-w-3xl mx-auto px-6">
+<h3 class="text-4xl font-bold text-center mb-10">Kommentare</h3>
+<div class="flex gap-2 mb-6">
+<input id="commentInput" class="flex-1 px-4 py-3 rounded-xl bg-gray-800" placeholder="Schreib etwas...">
+<button onclick="postComment()" class="bg-green-500 text-black px-6 rounded-xl">Senden</button>
+</div>
+<div id="commentList" class="space-y-3"></div>
+</section>
+
+<footer class="text-center py-10 border-t border-gray-800 text-gray-500">© 2026 Roblox Script Hub</footer>
+
+</body>
+</html>
